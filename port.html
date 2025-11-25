@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Majestic Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0b0d;
+      color: #fff;
+    }
+    header {
+  padding: 120px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #4b00ff, #8f00ff, #b300ff, #4b00ff);
+  background-size: 600% 600%;
+  animation: neonShift 12s ease infinite;
+}
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+    header p {
+      opacity: 0.8;
+    }
+    .section {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: #151518;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #26262a;
+    }
+    h2 {
+      color: #a877ff;
+      margin-bottom: 10px;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: #1a1a1e;
+      border: 1px solid #2b2b31;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 40px;
+      opacity: 0.6;
+    }
+      /* Neon accents */
+    :root {
+      --neon: #9d4dff;
+      --neon-glow: 0 0 10px #9d4dff, 0 0 20px #9d4dff;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 20px;
+      background: #0f0f12;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 0 20px #000;
+    }
+    nav a {
+      color: var(--neon);
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      text-shadow: var(--neon-glow);
+      color: #fff;
+    }
+
+    /* Smooth fade animation */
+    .fade {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Glow hover */
+    .project-card:hover {
+      border-color: var(--neon);
+      box-shadow: var(--neon-glow);
+      transform: translateY(-5px);
+      transition: 0.2s;
+    }
+@keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+@keyframes neonShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 100% 0%; }
+  75% { background-position: 0% 0%; }
+  100% { background-position: 0% 50%; }
+}
+</style>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+</head>
+<style>
+  /* Glassmorphism Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(157, 77, 255, 0.2);
+  }
+
+  /* 3D Tilt */
+  .tilt {
+    transition: transform 0.2s ease;
+  }
+  .tilt:hover {
+    transform: perspective(600px) rotateX(8deg) rotateY(8deg);
+  }
+
+  /* Skill Bars */
+  .skill-bar {
+    background: #1a1a1e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .skill-level {
+    height: 12px;
+    background: linear-gradient(90deg, #9d4dff, #5b2cff);
+    width: 0;
+    animation: loadSkill 2s forwards;
+  }
+  @keyframes loadSkill {
+    from { width: 0; }
+    to { width: var(--level); }
+  }
+
+  /* Scroll Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Neon Button */
+  .neon-btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 2px solid #9d4dff;
+    background: transparent;
+    color: #9d4dff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .neon-btn:hover {
+    background: #9d4dff;
+    color: #000;
+    box-shadow: var(--neon-glow);
+  }
+</style>
+<body>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <header class="fade" style="padding:120px 20px; text-align:center; background: linear-gradient(45deg, #5b2cff, #8f00ff);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;">
+    <h1 style="font-size:4rem; text-shadow:0 0 20px #a877ff;">Majestic</h1>
+    <p style="font-size:1.3rem; opacity:0.9;">Robotics • AI • Tech • Gaming</p>
+    <p id="typewriter" style="margin-top:20px; font-size:1.2rem; color:#a877ff;"></p>
+  </header>
+
+  <script>
+    const text = "Future Tech Innovator × Robotics × AI Learner";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    window.onload = typeWriter;
+  </script>
+
+  <div class="section fade" id="about">
+    <h2>About Me</h2>
+    <div class="card glass tilt">
+      <p>
+        I'm Majestic — a robotics guy, gamer, tech enthusiast, and a future web dev.
+        I build hardware projects, AI scripts, Minecraft mods, and everything in between.
+        Passion speaks louder than certificates.
+      </p>
+    </div>
+  </div>
+
+  <div class="section fade reveal" id="skills">
+    <h2>My Skills</h2>
+    <div class="card">
+      <ul>
+        <li>Web Development (HTML, CSS, JS, Elementor)</li>
+        <li>Robotics & Embedded Systems</li>
+        <li>Python + AI Basics</li>
+        <li>Game Modding (Minecraft/Valorant content)</li>
+        <li>Graphic Design & Branding</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section fade reveal" id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card glass tilt"">
+        <h3>Robotics Rover</h3>
+        <p>A sensor-packed rover capable of temperature tracking and FPV monitoring.</p>
+      </div>
+      <div class="project-card glass tilt"">
+        <h3>AI Olympiad Prep Tools</h3>
+        <p>Python-based tools for ML training and dataset handling.</p>
+      </div>
+      <div class="project-card glass tilt"">
+        <h3>Winner of WAIO 2025</h3>
+        <p>I won the international competition WAIO 2025.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section fade reveal" id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>Email: majestic@example.com</p>
+      <p>Discord: Majestic#0001</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Majestic — All Rights Reserved
+  </footer>
+  <script>
+    // Mobile menu placeholder for future expansion
+  </script>
+  
+  <!-- Particle Background -->
+  <div id="particles-js" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></div>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        size: { value: 3 },
+        color: { value: "#a877ff" },
+        line_linked: { color: "#a877ff" },
+        move: { speed: 1 }
+      }
+    });
+  </script>
+
+  <!-- Tech Stack Section -->
+  <div class="section fade" id="tech">
+    <h2>Tech Stack</h2>
+    <div class="card" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+      <span>🔥 HTML</span>
+      <span>🔥 CSS</span>
+      <span>🔥 JavaScript</span>
+      <span>🔥 Python</span>
+      <span>🔥 Arduino</span>
+      <span>🔥 WordPress</span>
+      <span>🔥 Wix</span>
+    </div>
+  </div>
+
+  <!-- Social Icons -->
+  <footer style="text-align:center; padding:50px;">
+    <p>Follow Me</p>
+    <div style="font-size:2rem; display:flex; justify-content:center; gap:20px;">
+      <a href="#" style="color:#a877ff;">🐦</a>
+      <a href="#" style="color:#a877ff;">📸</a>
+      <a href="#" style="color:#a877ff;">💬</a>
+      <a href="#" style="color:#a877ff;">🎮</a>
+    </div>
+    <p style="opacity:0.6; margin-top:20px;">© 2025 Majestic — All Rights Reserved</p>
+  </footer>
+
+  
+<script>
+  // Scroll reveal logic with fade-in + fade-out
+  const reveals = document.querySelectorAll('.reveal');
+  window.addEventListener('scroll', () => {
+    for (let r of reveals) {
+      const rect = r.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight - 100 && rect.bottom > 100;
+      if (inView) {
+        r.classList.add('visible');
+      } else {
+        r.classList.remove('visible');
+      }
+    }
+  });
+</script>
+  
+  <!-- Loading Screen -->
+  <div id="loader" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0b0b0d; display:flex; align-items:center; justify-content:center; z-index:2000;">
+    <div style="width:60px; height:60px; border:6px solid #333; border-top-color:#9d4dff; border-radius:50%; animation:spin 1s linear infinite;"></div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.getElementById('loader').style.display = 'none';
+    });
+
+    function spinAnim() {}
+  </script>
+
+  <style>
+    @keyframes spin { from { transform:rotate(0deg);} to { transform:rotate(360deg);} }
+  </style>
+
+  <!-- Back to top button -->
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed; bottom:30px; right:30px; background:#9d4dff; border:none; padding:15px; border-radius:50%; cursor:pointer; box-shadow:0 0 15px #9d4dff;">⬆</button>
+
+  <!-- Parallax mouse effect -->
+  <script>
+    document.addEventListener('mousemove', (e) => {
+      document.body.style.backgroundPosition = `${e.clientX / 50}px ${e.clientY / 50}px`;
+    });
+  </script>
+</body>
+</html>
